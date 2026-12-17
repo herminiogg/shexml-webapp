@@ -1,30 +1,5 @@
 @()
-@layouts.html.default("ShExML", "validation"){
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <a class="navbar-brand" href="#">ShExML</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li><a class="nav-item nav-link" href="../">Intro</a></li>
-                    <li><a class="nav-item nav-link" href="../editor">Map &amp; Merge</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Validation Generator
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <a class="dropdown-item" href="../validation/shex">ShEx</a>
-                            <a class="dropdown-item active" href="../validation/shacl">SHACL</a>
-                        </div>
-                    </li>
-                    <li><a class="nav-item nav-link" href="../streaming">Streaming</a></li>
-                    <li><a class="nav-item nav-link" href="../spec">Spec</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+@layouts.html.default("ShExML", "shacl"){
     <div id="mainContainer" class="container-fluid">
         <div class="row justify-content-end">
             <div class="custom-control custom-switch" id="datatypeInferenceDiv">
@@ -89,8 +64,4 @@
         </div>
         <hr>
     </div>
-    <footer class="container-fluid text-black-50">
-        <p class="float-right">Created by <a class="text-black-50" href="http://herminiogarcia.com">Herminio García González</a></p>
-        <!--<p>&copy; <a class="text-black-50" href="http://www.weso.es">WESO Research Group</a>, <a class="text-black-50" href="http://www.uniovi.es">University of Oviedo</a></p>-->
-    </footer>
 }
