@@ -1,0 +1,77 @@
+@()
+@layouts.html.default("ShExML", "streaming"){
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#">ShExML</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li><a class="nav-item nav-link" href="../">Intro</a></li>
+                <li><a class="nav-item nav-link" href="../editor">Map &amp; Merge</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Validation Generator
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <a class="dropdown-item" href="../validation/shex">ShEx</a>
+                        <a class="dropdown-item" href="../validation/shacl">SHACL</a>
+                    </div>
+                </li>
+                <li><a class="nav-item nav-link active">Streaming</a></li>
+                <li><a class="nav-item nav-link" href="../spec">Spec</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div id="mainContainer" class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="custom-control custom-switch" id="datatypeInferenceDiv">
+                <input type="checkbox" class="custom-control-input" id="datatypeInference" checked>
+                <label class="custom-control-label" for="datatypeInference">Infer datatypes</label>
+            </div>
+            <div class="custom-control custom-switch" id="urlNormalisationDiv">
+                <input type="checkbox" class="custom-control-input" id="urlNormalisation" checked>
+                <label class="custom-control-label" for="urlNormalisation">Normalise URIs</label>
+            </div>
+            <select name="conversionFormat" id="conversionFormat" class="custom-select col-2">
+                <option value="N-Triples">N-Triples</option>
+                <option value="Turtle">Turtle</option>
+                <option value="TriG">TriG</option>
+                <option value="N-Quads">N-Quads</option>
+                <option value="RDF/XML">RDF/XML</option>
+                <option value="JSON-LD">JSON-LD</option>
+            </select>
+            <button id="submitButton" type="button" class="btn btn-primary">
+                <span id="convertToRDFText">Convert to RDF</span>
+            </button>
+            <button id="loadingButton" type="button" class="btn btn-primary" disabled>
+                <span id="loadingSpinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span id="loadingText">Surfing the stream...</span>
+            </button>
+            <button id="permalinkButton" type="button" class="btn btn-primary">Permalink</button>
+        </div>
+        <div id="editorsSpace" class="row">
+            <div class="col-lg-6 col-12">
+                <div class="row">
+                    <h3 id="editorTitle">Input ShExML document</h3>
+                </div>
+                <div class="row">
+                    <div id="editor" class="col"></div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-12">
+                <div class="row">
+                    <h3 id="resultTitle">Generated RDF</h3>
+                </div>
+                <div class="row">
+                    <div id="resultEditor" class="col"></div>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+    <footer class="container-fluid text-black-50">
+        <p class="float-right">Created by <a class="text-black-50" href="http://herminiogarcia.com">Herminio García González</a></p>
+        <!--<p>&copy; <a class="text-black-50" href="http://www.weso.es">WESO Research Group</a>, <a class="text-black-50" href="http://www.uniovi.es">University of Oviedo</a></p>-->
+    </footer>
+}
