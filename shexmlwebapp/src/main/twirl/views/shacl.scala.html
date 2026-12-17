@@ -1,42 +1,46 @@
 @()
 @layouts.html.default("ShExML", "shacl"){
     <div id="mainContainer" class="container-fluid">
-        <div class="row justify-content-end">
-            <div class="custom-control custom-switch" id="datatypeInferenceDiv">
-                <input type="checkbox" class="custom-control-input" id="datatypeInference" checked>
-                <label class="custom-control-label" for="datatypeInference">Infer datatypes</label>
+        <div class="row g-0 justify-content-end">
+            <div class="form-check form-switch col-auto" id="datatypeInferenceDiv">
+                <input type="checkbox" class="form-check-input" id="datatypeInference" checked>
+                <label class="form-check-label" for="datatypeInference">Infer datatypes</label>
             </div>
-            <div class="custom-control custom-switch" id="urlNormalisationDiv">
-                <input type="checkbox" class="custom-control-input" id="urlNormalisation" checked>
-                <label class="custom-control-label" for="urlNormalisation">Normalise URIs</label>
+            <div class="form-check form-switch col-auto" id="urlNormalisationDiv">
+                <input type="checkbox" class="form-check-input" id="urlNormalisation" checked>
+                <label class="form-check-label" for="urlNormalisation">Normalise URIs</label>
             </div>
-            <select name="conversionFormat" id="conversionFormat" class="custom-select col-2">
-                <option value="Turtle">Turtle</option>
-                <option value="TriG">TriG</option>
-                <option value="N-Triples">N-Triples</option>
-                <option value="N-Quads">N-Quads</option>
-                <option value="RDF/XML">RDF/XML</option>
-                <option value="JSON-LD">JSON-LD</option>
-            </select>
-            <button id="submitButton" type="button" class="btn btn-primary">
+            <div class="col-2" id="conversionFormatDiv">
+                <select name="conversionFormat" id="conversionFormat" class="form-select">
+                    <option value="Turtle">Turtle</option>
+                    <option value="TriG">TriG</option>
+                    <option value="N-Triples">N-Triples</option>
+                    <option value="N-Quads">N-Quads</option>
+                    <option value="RDF/XML">RDF/XML</option>
+                    <option value="JSON-LD">JSON-LD</option>
+                </select>
+            </div>
+            <button id="submitButton" type="button" class="btn btn-primary col-auto">
                 <span id="convertToRDFText">Convert to RDF</span>
             </button>
-            <button id="loadingButton" type="button" class="btn btn-primary" disabled>
+            <button id="loadingButton" type="button" class="btn btn-primary col-auto" disabled>
                 <span id="loadingSpinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                 <span id="loadingText">Loading...</span>
             </button>
-            <select name="closedShapes" id="closedShapes" class="custom-select col-2">
-                <option value="false">Open shapes</option>
-                <option value="true">Closed shapes</option>
-            </select>
-            <button id="submitButtonSHACL" type="button" class="btn btn-success">
+            <div class="col-2" id="closedShapesDiv">
+                <select name="closedShapes" id="closedShapes" class="form-select">
+                    <option value="false">Open shapes</option>
+                    <option value="true">Closed shapes</option>
+                </select>
+            </div>
+            <button id="submitButtonSHACL" type="button" class="btn btn-success col-auto">
                 <span id="convertToSHACLText">Convert to SHACL</span>
             </button>
-            <button id="loadingButtonSHACL" type="button" class="btn btn-success" disabled>
+            <button id="loadingButtonSHACL" type="button" class="btn btn-success col-auto" disabled>
                 <span id="loadingSpinnerSHACL" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                 <span id="loadingTextSHACL">Loading...</span>
             </button>
-            <button id="goToSHACLButton" type="button" class="btn btn-primary">Test validation</button>
+            <button id="goToSHACLButton" type="button" class="btn btn-primary col-auto">Test validation</button>
         </div>
         <div id="editorsSpace" class="row">
             <div class="col-lg-6 col-12">

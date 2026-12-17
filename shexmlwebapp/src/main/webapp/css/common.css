@@ -1,0 +1,4 @@
+/* Bootstrap 5 darkened bg-dark (#212529); keep the Bootstrap 4 navbar colour */
+.navbar.bg-dark {
+    background-color: #343A40 !important;
+}

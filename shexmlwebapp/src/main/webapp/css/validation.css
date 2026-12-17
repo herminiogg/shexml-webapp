@@ -7,10 +7,10 @@
     padding-top: 10px;
 }
 
-#submitButton, #submitButtonShEx, #conversionFormat, 
+#submitButton, #submitButtonShEx, #conversionFormatDiv,
 #loadingButton, #loadingButtonShEx, #goToShExButton,
 #submitButtonSHACL, #loadingButtonSHACL, #goToSHACLButton,
-#closedShapes {
+#closedShapesDiv {
     margin-right: 15px;
     margin-top: 15px;
 }
