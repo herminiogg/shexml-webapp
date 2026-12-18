@@ -217,9 +217,7 @@ if($('#goToSHACLButton').length > 0) {
 function createAlert(errorMessage) {
     var alertHTML = '<div class="alert alert-danger alert-dismissible fade show" role="alert">' +
         errorMessage + 
-        '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
-        '  <span aria-hidden="true">&times;</span>' +
-        '</button>' +
+        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>' +
         '</div>';
     console.log(errorMessage);
     var alertElement = jQuery(alertHTML);
@@ -229,9 +227,7 @@ function createAlert(errorMessage) {
 function createInfoAlert(infoMessage) {
     var alertHTML = '<div class="alert alert-info alert-dismissible fade show" role="alert">' +
         infoMessage + 
-        '<button type="button" class="close" data-dismiss="alert" aria-label="Close">' +
-        '  <span aria-hidden="true">&times;</span>' +
-        '</button>' +
+        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>' +
         '</div>';
     console.log(infoMessage);
     var alertElement = jQuery(alertHTML);
