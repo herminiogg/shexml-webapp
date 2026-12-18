@@ -1,0 +1,61 @@
+@()
+@layouts.html.default("ShExML", "editor"){
+    <div id="mainContainer" class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="custom-control custom-switch" id="datatypeInferenceDiv">
+                <input type="checkbox" class="custom-control-input" id="datatypeInference" checked>
+                <label class="custom-control-label" for="datatypeInference">Infer datatypes</label>
+            </div>
+            <div class="custom-control custom-switch" id="urlNormalisationDiv">
+                <input type="checkbox" class="custom-control-input" id="urlNormalisation" checked>
+                <label class="custom-control-label" for="urlNormalisation">Normalise URIs</label>
+            </div>
+            <select name="conversionFormat" id="conversionFormat" class="custom-select col-2">
+                <option value="Turtle">Turtle</option>
+                <option value="TriG">TriG</option>
+                <option value="N-Triples">N-Triples</option>
+                <option value="N-Quads">N-Quads</option>
+                <option value="RDF/XML">RDF/XML</option>
+                <option value="JSON-LD">JSON-LD</option>
+            </select>
+            <button id="submitButton" type="button" class="btn btn-primary">
+                <span id="convertToRDFText">Convert to RDF</span>
+            </button>
+            <button id="loadingButton" type="button" class="btn btn-primary" disabled>
+                <span id="loadingSpinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span id="loadingText">Loading...</span>
+            </button>
+            <div class="custom-control custom-switch" id="rmlBlankNodesDiv">
+                <input type="checkbox" class="custom-control-input" id="rmlBlankNodes">
+                <label class="custom-control-label" for="rmlBlankNodes">Prettify RML (using blank nodes)</label>
+            </div>
+            <button id="submitButtonRML" type="button" class="btn btn-success">
+                <span id="convertToRMLText">Convert to RML</span>
+            </button>
+            <button id="loadingButtonRML" type="button" class="btn btn-success" disabled>
+                <span id="loadingSpinnerRML" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <span id="loadingTextRML">Loading...</span>
+            </button>
+            <button id="permalinkButton" type="button" class="btn btn-primary">Permalink</button>
+        </div>
+        <div id="editorsSpace" class="row">
+            <div class="col-lg-6 col-12">
+                <div class="row">
+                    <h3 id="editorTitle">Input ShExML document</h3>
+                </div>
+                <div class="row">
+                    <div id="editor" class="col"></div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-12">
+                <div class="row">
+                    <h3 id="resultTitle">Generated RDF</h3>
+                </div>
+                <div class="row">
+                    <div id="resultEditor" class="col"></div>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+}

@@ -17,7 +17,7 @@ import scala.io.Source
 import scala.util.{Failure, Success, Try}
 import monix.execution.Scheduler.Implicits.global
 
-class MyScalatraServlet extends ScalatraServlet with CorsSupport with JacksonJsonSupport {
+class MyScalatraServlet extends ScalatraFilter with CorsSupport with JacksonJsonSupport {
 
   protected implicit lazy val jsonFormats: Formats = DefaultFormats
 
@@ -26,7 +26,35 @@ class MyScalatraServlet extends ScalatraServlet with CorsSupport with JacksonJso
   }
 
   get("/") {
-    views.html.hello()
+    views.html.landing()
+  }
+
+  get("/editor") {
+    views.html.editor()
+  }
+
+  get("/validation/shex") {
+    views.html.shex()
+  }
+
+  get("/validation/shacl") {
+    views.html.shacl()
+  }
+
+  get("/streaming") {
+    views.html.streaming()
+  }
+
+  get("/spec") {
+    contentType = "text/html; charset=utf-8"
+    Option(servletContext.getResourceAsStream("/spec/index.html")) match {
+      case Some(stream) =>
+        val source = Source.fromInputStream(stream, "UTF-8")
+        try Ok(source.mkString)
+        finally source.close()
+      case None =>
+        NotFound("Spec not found")
+    }
   }
 
   post("/generate") {
